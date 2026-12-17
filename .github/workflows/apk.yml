@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -26,6 +26,10 @@ jobs:
 
       - name: Extract project
         run: unzip -o attendance.zip
+
+      - name: Generate Android platform
+        working-directory: attendance
+        run: flutter create --platforms=android .
 
       - name: Install dependencies
         working-directory: attendance
